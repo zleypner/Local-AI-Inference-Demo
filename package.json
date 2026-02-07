@@ -1,0 +1,24 @@
+{
+  "name": "local-ai-inference-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal local LLM inference demo using Ollama",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm run dev -w @local-ai/server\" \"npm run dev -w @local-ai/web\"",
+    "build": "npm run build -w @local-ai/server && npm run build -w @local-ai/web",
+    "lint": "npm run lint -w @local-ai/server && npm run lint -w @local-ai/web",
+    "typecheck": "npm run typecheck -w @local-ai/server && npm run typecheck -w @local-ai/web",
+    "server:dev": "npm run dev -w @local-ai/server",
+    "web:dev": "npm run dev -w @local-ai/web"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
